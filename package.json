@@ -1,6 +1,6 @@
 {
   "name": "@vaaal/webflow-utils",
-  "version": "2.0.0-alpha.1",
+  "version": "2.0.0-alpha.2",
   "description": "Scripts Webflow pilotés par custom attributes (wu-*) — un seul loader, chargement des modules à la demande.",
   "type": "module",
   "license": "MIT",

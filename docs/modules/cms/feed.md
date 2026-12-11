@@ -332,4 +332,4 @@ L'événement part de la liste cible et remonte le DOM (`bubbles`). Les modules 
 
 ## 📄 Changelog
 
-- **v2.0.0-alpha.2** — Version initiale : chargement des pages Webflow (requêtes groupées), fusion, tri par champ, recherche (déclenchement, debounce, longueur minimale, champs, tolérance aux fautes), modes pagination / more / infinite / all, contrôles, état vide, URL, API et événement `wu-feed:render`.
+- **v2.0.0-alpha.2** — Version initiale : chargement des pages Webflow (requêtes groupées), fusion, tri par champ, recherche (déclenchement, debounce, longueur minimale, champs, tolérance aux fautes), modes pagination / more / infinite / all, contrôles personnalisés (bloc `wu-feed-pagination` masqué s'il n'y a qu'une page), remontée en haut du flux sous le header fixe (ancre `wu-feed-scroll-anchor`, marge `wu-feed-scroll-offset`), état vide, réinitialisation, URL, API et événement `wu-feed:render`.

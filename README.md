@@ -46,7 +46,7 @@ Dans **Project Settings → Custom Code → Footer Code** :
   wu-combine wu-animate></script>
 ```
 
-- **v2 en alpha** : `@next` suit la dernière préversion publiée. Une plage `@2` n'inclut pas les préversions (elle renvoie une 404 tant qu'aucune `2.0.0` stable n'est publiée). Pour figer une version exacte en prod : `@2.0.0-alpha.1`. Une fois la `2.0.0` publiée, utiliser `@2`.
+- **v2 en alpha** : `@next` suit la dernière préversion publiée. Une plage `@2` n'inclut pas les préversions (elle renvoie une 404 tant qu'aucune `2.0.0` stable n'est publiée). Pour figer une version exacte en prod : `@2.0.0-alpha.2`. Une fois la `2.0.0` publiée, utiliser `@2`.
 - Un attribut mal orthographié (`wu-animat`) affiche un warning dans la console.
 - Une fois chargé, le loader retire ces attributs de sa balise et pose `wu-loaded="combine animate"` (pratique pour vérifier dans l'inspecteur).
 - **GSAP** : s'il est déjà sur la page (GSAP natif de Webflow, ou `<script>` manuel), il est réutilisé. Sinon `animate` / `page-transition` le chargent eux-mêmes depuis jsDelivr, une seule fois.
