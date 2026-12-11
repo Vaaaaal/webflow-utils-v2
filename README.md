@@ -18,7 +18,7 @@ Nouveauté de la v2 : **un seul lien** pour tous les modules, sur le modèle de 
 
 | Attribut sur le loader | Module | Description | Doc |
 |---|---|---|---|
-| `wu-combine` | `cms/combine` | Fusionne plusieurs Collection Lists en une, avec tri et limite. | [doc](./docs/modules/cms/combine.md) |
+| `wu-combine` | `cms/combine` | Fusionne plusieurs Collection Lists en une, avec tri, limite et pagination. | [doc](./docs/modules/cms/combine.md) |
 | `wu-localize-date` | `cms/localize-date` | Reformate les dates CMS selon la langue de la page (Intl). | [doc](./docs/modules/cms/localize-date.md) |
 | `wu-sort-direction` | `finsweet/sort-direction` | Direction fixe (asc/desc) pour les sort triggers Finsweet List Sort. | [doc](./docs/modules/finsweet/sort-direction.md) |
 | `wu-list-variants` | `rich-text/list-variants` | Variantes de listes Rich Text (checks, flèches…) via un marqueur. | [doc](./docs/modules/rich-text/list-variants.md) |
