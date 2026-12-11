@@ -1,6 +1,6 @@
 # cms/insert
 
-> **Statut : spécification — non implémenté.** Ce document décrit le module à construire ; il sert de référence pour le code et les tests.
+> **Statut : v2.0.0-alpha — en test.** Page de test locale : `npm run serve` puis `/test/feed.html`.
 
 Insère un élément construit dans le Designer (bloc CTA, bannière, encart…) **à une position donnée dans une Collection List** : après le 6e item, tous les 6 items… L'élément reste à sa place quand la liste change (pagination, recherche, filtres), quel que soit le script qui la modifie.
 
@@ -74,7 +74,7 @@ Posé par le script : `wu-insert-state` = `placed` (dans la liste) ou `hidden` (
 - Le module observe le conteneur d'items de chaque liste (`MutationObserver`) : à chaque changement (page, recherche, filtre, chargement), les éléments sont replacés.
 - Il observe aussi la liste elle-même, pour le cas où son conteneur d'items est créé ou remplacé après coup (ex. liste cible vide qui reçoit des items).
 - Le placement est **idempotent** : si tout est déjà en place, rien n'est modifié. Le module ignore les mutations qu'il provoque lui-même : pas de boucle.
-- Les replacements sont regroupés (une fois par frame) : plusieurs changements successifs n'entraînent qu'un recalcul.
+- Les replacements sont regroupés : tous les changements faits par un script dans une même tâche n'entraînent qu'un recalcul, effectué avant le prochain affichage (pas de clignotement).
 - Aucun lien direct avec les autres modules : `cms/feed`, `cms/combine` ou Finsweet n'ont rien à appeler.
 
 ### Cas limites
@@ -160,3 +160,9 @@ window.WU.insert.refresh('ressources'); // force le replacement sur une liste
 2. L'élément a-t-il `wu-insert-state` ? `hidden` = pas assez d'items visibles pour la position.
 3. Console (F12) : avertissements `[wu] insert`.
 4. Le site est-il publié ? Le custom code ne tourne pas en Preview.
+
+---
+
+## 📄 Changelog
+
+- **v2.0.0-alpha.2** — Version initiale : position, répétition (`true` ou intervalle), fallback `hide` / `end`, suivi des changements par `MutationObserver`, clones sans `id`.

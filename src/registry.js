@@ -11,6 +11,8 @@
 export const registry = {
   // CMS
   'wu-combine': () => import('./modules/cms/combine.js'),
+  'wu-feed': () => import('./modules/cms/feed.js'),
+  'wu-insert': () => import('./modules/cms/insert.js'),
   'wu-localize-date': () => import('./modules/cms/localize-date.js'),
   // Finsweet
   'wu-sort-direction': () => import('./modules/finsweet/sort-direction.js'),

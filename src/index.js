@@ -10,6 +10,8 @@
 import { boot } from './core/boot.js';
 
 export { default as combine } from './modules/cms/combine.js';
+export { default as feed } from './modules/cms/feed.js';
+export { default as insert } from './modules/cms/insert.js';
 export { default as localizeDate } from './modules/cms/localize-date.js';
 export { default as sortDirection } from './modules/finsweet/sort-direction.js';
 export { default as listVariants } from './modules/rich-text/list-variants.js';
