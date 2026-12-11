@@ -58,7 +58,7 @@ Nouvel onglet :
 ## Intégration Webflow
 
 ```html
-<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js" wu-obfuscate-onclick></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js" wu-obfuscate-onclick></script>
 ```
 
 ⚠️ **Ne pas partir d'un Link Block Webflow** : son `href` natif contournerait

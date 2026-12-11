@@ -17,7 +17,7 @@ Après (v2) :
 
 ```html
 <script async type="module"
-  src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js"
+  src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js"
   wu-animate wu-anchor></script>
 ```
 

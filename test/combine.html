@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>webflow-utils v2 — test cms/combine</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 16px; line-height: 1.5; }
+    section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    h2 { font-size: 1rem; margin: 0 0 .5rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid .w-dyn-list, .grid .w-dyn-items { display: contents; }
+    .w-dyn-item { border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; }
+    #results li.ok::marker { content: '✅ '; } #results li.ko::marker { content: '❌ '; }
+  </style>
+</head>
+<body>
+  <h1>cms/combine — cas limites</h1>
+  <ol id="results"></ol>
+
+  <!-- 1. desc + valeurs vides + limit (repro du ticket) -->
+  <section>
+    <h2>1. desc, valeurs vides, limit 2</h2>
+    <div class="grid">
+      <div class="w-dyn-list" id="c1" wu-combine="c1" wu-combine-sort-type="date" wu-combine-sort-dir="desc" wu-combine-limit="2">
+        <div role="list" class="w-dyn-items">
+          <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-10-06">B</div>
+          <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-10-07">A</div>
+        </div>
+      </div>
+      <div class="w-dyn-list" wu-combine-source="c1">
+        <div role="list" class="w-dyn-items">
+          <div role="listitem" class="w-dyn-item" wu-combine-sort-value="">x</div>
+          <div role="listitem" class="w-dyn-item" wu-combine-sort-value="">y</div>
+        </div>
+      </div>
+      <div class="w-dyn-list" wu-combine-source="c1">
+        <div role="list" class="w-dyn-items">
+          <div role="listitem" class="w-dyn-item" wu-combine-sort-value="">z</div>
+          <div role="listitem" class="w-dyn-item">w</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. asc + valeurs vides -->
+  <section>
+    <h2>2. asc, valeurs vides en fin</h2>
+    <div class="w-dyn-list" id="c2" wu-combine="c2" wu-combine-sort-type="date" wu-combine-sort-dir="asc">
+      <div role="list" class="w-dyn-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="">x</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-10-07">B</div>
+      </div>
+    </div>
+    <div class="w-dyn-list" wu-combine-source="c2">
+      <div role="list" class="w-dyn-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-10-06">A</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="">y</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. dates et nombres invalides, desc -->
+  <section>
+    <h2>3. dates invalides (desc) et nombres invalides (asc)</h2>
+    <div class="w-dyn-list" id="c3" wu-combine="c3" wu-combine-sort-type="date" wu-combine-sort-dir="desc">
+      <div role="list" class="w-dyn-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="pas une date">x</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2025-01-01">B</div>
+      </div>
+    </div>
+    <div class="w-dyn-list" wu-combine-source="c3">
+      <div role="list" class="w-dyn-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-01-01">A</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-13-45">y</div>
+      </div>
+    </div>
+    <div class="w-dyn-list" id="c3n" wu-combine="c3n" wu-combine-sort-type="number">
+      <div role="list" class="w-dyn-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="abc">x</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="10">B</div>
+      </div>
+    </div>
+    <div class="w-dyn-list" wu-combine-source="c3n">
+      <div role="list" class="w-dyn-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2">A</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. cible vide -->
+  <section>
+    <h2>4. cible vide (seulement .w-dyn-empty)</h2>
+    <div class="w-dyn-list" id="c4" wu-combine="c4" wu-combine-sort-type="date" wu-combine-sort-dir="desc">
+      <div class="w-dyn-empty"><div>No items found.</div></div>
+    </div>
+    <div class="w-dyn-list" wu-combine-source="c4">
+      <div class="w-dyn-empty"><div>No items found.</div></div>
+    </div>
+    <div class="w-dyn-list" wu-combine-source="c4">
+      <div role="list" class="w-dyn-items grid-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-01-01">B</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-02-01">A</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. sources vides -->
+  <section>
+    <h2>5. sources vides</h2>
+    <div class="w-dyn-list" id="c5" wu-combine="c5" wu-combine-sort-type="string">
+      <div role="list" class="w-dyn-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="b">B</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="a">A</div>
+      </div>
+    </div>
+    <div class="w-dyn-list" wu-combine-source="c5">
+      <div class="w-dyn-empty"><div>No items found.</div></div>
+    </div>
+  </section>
+
+  <!-- 6. tout vide -->
+  <section>
+    <h2>6. tout vide</h2>
+    <div class="w-dyn-list" id="c6" wu-combine="c6">
+      <div class="w-dyn-empty"><div>No items found.</div></div>
+    </div>
+    <div class="w-dyn-list" wu-combine-source="c6">
+      <div class="w-dyn-empty"><div>No items found.</div></div>
+    </div>
+  </section>
+
+  <!-- 7. limit < nombre d'items datés + valeurs égales (tri stable) -->
+  <section>
+    <h2>7. limit 3 sur 5 items datés, valeurs égales</h2>
+    <div class="w-dyn-list" id="c7" wu-combine="c7" wu-combine-sort-type="date" wu-combine-sort-dir="desc" wu-combine-limit="3">
+      <div role="list" class="w-dyn-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-03-01">B</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-01-01">E</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-04-01">A</div>
+      </div>
+    </div>
+    <div class="w-dyn-list" wu-combine-source="c7">
+      <div role="list" class="w-dyn-items">
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-03-01">C</div>
+        <div role="listitem" class="w-dyn-item" wu-combine-sort-value="2026-02-01">D</div>
+      </div>
+    </div>
+  </section>
+
+  <script async type="module" src="/dist/wu.js" wu-combine></script>
+
+  <script>
+    document.addEventListener('wu:ready', function (e) {
+      if (e.detail.key === 'combine') setTimeout(check, 50);
+    });
+    function report(label, ok) {
+      var li = document.createElement('li'); li.className = ok ? 'ok' : 'ko'; li.textContent = label;
+      document.getElementById('results').appendChild(li);
+    }
+    function order(id) {
+      return Array.from(document.querySelectorAll('#' + id + ' .w-dyn-item')).map(function (e) { return e.textContent; }).join('');
+    }
+    function check() {
+      var $ = function (s) { return document.querySelector(s); };
+      var o;
+      o = order('c1'); report('1. desc + vides + limit 2 → AB (obtenu ' + o + ')', o === 'AB');
+      o = order('c2'); report('2. asc → AB puis vides xy (obtenu ' + o + ')', o === 'ABxy');
+      o = order('c3'); report('3. dates invalides en fin, desc → ABxy (obtenu ' + o + ')', o === 'ABxy');
+      o = order('c3n'); report('3. nombre invalide en fin, asc → ABx (obtenu ' + o + ')', o === 'ABx');
+      o = order('c4');
+      var wrap = $('#c4 > .w-dyn-items');
+      report('4. cible vide → items des sources AB (obtenu ' + o + ')', o === 'AB');
+      report('4. conteneur créé avec les classes de la source, avant .w-dyn-empty', !!wrap && wrap.className === 'w-dyn-items grid-items' && wrap.getAttribute('role') === 'list' && wrap.nextElementSibling === $('#c4 > .w-dyn-empty'));
+      report('4. empty state masqué', $('#c4 > .w-dyn-empty').style.display === 'none');
+      o = order('c5'); report('5. sources vides → AB (obtenu ' + o + ')', o === 'AB');
+      report('6. tout vide → cible masquée', $('#c6').style.display === 'none');
+      o = order('c7'); report('7. limit 3, égalité cible avant source → ABC (obtenu ' + o + ')', o === 'ABC');
+      report('toutes les sources retirées du DOM', !$('[wu-combine-source]'));
+      document.title = 'DONE ' + document.querySelectorAll('#results .ko').length + ' KO';
+    }
+  </script>
+</body>
+</html>

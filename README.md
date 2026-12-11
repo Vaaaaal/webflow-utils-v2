@@ -6,7 +6,7 @@ Nouveauté de la v2 : **un seul lien** pour tous les modules, sur le modèle de 
 
 ```html
 <script async type="module"
-  src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js"
+  src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js"
   wu-animate wu-transition wu-anchor></script>
 ```
 
@@ -40,11 +40,11 @@ Dans **Project Settings → Custom Code → Footer Code** :
 
 ```html
 <script async type="module"
-  src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js"
+  src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js"
   wu-combine wu-animate></script>
 ```
 
-- `@2` suit la dernière 2.x. Pour figer une version exacte en prod : `@2.0.0`.
+- **v2 en alpha** : `@next` suit la dernière préversion publiée. Une plage `@2` n'inclut pas les préversions (elle renvoie une 404 tant qu'aucune `2.0.0` stable n'est publiée). Pour figer une version exacte en prod : `@2.0.0-alpha.1`. Une fois la `2.0.0` publiée, utiliser `@2`.
 - Un attribut mal orthographié (`wu-animat`) affiche un warning dans la console.
 - Une fois chargé, le loader retire ces attributs de sa balise et pose `wu-loaded="combine animate"` (pratique pour vérifier dans l'inspecteur).
 - **GSAP** : s'il est déjà sur la page (GSAP natif de Webflow, ou `<script>` manuel), il est réutilisé. Sinon `animate` / `page-transition` le chargent eux-mêmes depuis jsDelivr, une seule fois.
@@ -55,7 +55,7 @@ Dans **Project Settings → Custom Code → Footer Code** :
 Chaque module existe aussi en script classique autonome :
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/standalone/links/anchor.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/standalone/links/anchor.js"></script>
 ```
 
 ### 3. npm (projets avec bundler : Astro, Vite, Webflow Cloud…)
@@ -147,11 +147,20 @@ Conventions des modules inchangées depuis la v1 : attributs préfixés `wu-<mod
 ### Publier
 
 ```bash
+# préversion (alpha) : publiée sous le tag next
+npm version prerelease --preid alpha
+npm publish --access public --tag next
+
+# version stable
 npm version patch   # ou minor / major
 npm publish --access public
 ```
 
-jsDelivr sert automatiquement la nouvelle version (`@2` suit la dernière 2.x, le cache peut prendre quelques minutes).
+jsDelivr sert automatiquement la nouvelle version (le cache de `@next` / `@2` peut prendre quelques minutes). Vérifier ensuite que toutes les URL de la doc répondent :
+
+```bash
+npm run check:cdn
+```
 
 ---
 

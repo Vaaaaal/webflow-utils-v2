@@ -4,7 +4,7 @@
  * Un seul script pour tous les modules, sur le modèle de Finsweet Attributes v2 :
  *
  *   <script async type="module"
- *     src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js"
+ *     src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js"
  *     wu-animate wu-transition wu-anchor></script>
  *
  * Le loader lit les attributs wu-* de SA propre balise, et ne télécharge que

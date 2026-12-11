@@ -15,7 +15,7 @@ Anime l'apparition des éléments au scroll — fade, scale, slide — avec supp
 Une seule balise pour tous les modules : ajouter `wu-animate` à la balise du loader (à côté des autres modules utilisés sur le site).
 
 ```html
-<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js" wu-animate></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js" wu-animate></script>
 ```
 
 À coller dans **Project Settings → Custom Code → Footer Code**.
@@ -25,7 +25,7 @@ Une seule balise pour tous les modules : ajouter `wu-animate` à la balise du lo
 ### Script seul (comme en v1)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/standalone/animation/animate.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/standalone/animation/animate.js"></script>
 ```
 
 ### Via npm
@@ -95,7 +95,7 @@ Défauts de `wu-animate-scale` selon le preset : `scale-in` → `0.9` (subtil), 
 > **v2 — avec le loader, passer par `WebflowUtils.push`.** Le loader est un module asynchrone : un `<script>` posé « juste après » s'exécute *avant* lui, quand `WU.animate` n'existe pas encore. La file `window.WebflowUtils` règle ça : le callback reçoit l'API du module et s'exécute **avant son premier `init()`**, quel que soit l'ordre de chargement. (Avec le script standalone, l'ancienne façon `WU.animate.presets[…] = …` juste après le script marche toujours.)
 
 ```html
-<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js" wu-animate></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js" wu-animate></script>
 <script>
   // Preset spécifique à ce site — n'existe que sur ce projet
   window.WebflowUtils = window.WebflowUtils || [];

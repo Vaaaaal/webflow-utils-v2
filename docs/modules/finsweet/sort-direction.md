@@ -30,7 +30,7 @@ Voir la [doc Finsweet List Sort](https://finsweet.com/attributes/list-sort).
 Une seule balise pour tous les modules : ajouter `wu-sort-direction` à la balise du loader (à côté des autres modules utilisés sur le site).
 
 ```html
-<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js" wu-sort-direction></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js" wu-sort-direction></script>
 ```
 
 À coller dans **Project Settings → Custom Code → Footer Code**.
@@ -40,7 +40,7 @@ Une seule balise pour tous les modules : ajouter `wu-sort-direction` à la balis
 ### Script seul (comme en v1)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/standalone/finsweet/sort-direction.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/standalone/finsweet/sort-direction.js"></script>
 ```
 
 ### Via npm

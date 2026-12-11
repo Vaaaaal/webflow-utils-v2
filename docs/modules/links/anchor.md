@@ -15,10 +15,10 @@ renommages de slug et les déplacements de page.
 Ajouter `wu-anchor` à la balise du loader (Project Settings → Custom Code → Footer Code) :
 
 ```html
-<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js" wu-anchor></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js" wu-anchor></script>
 ```
 
-Script seul, comme en v1 : `<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/standalone/links/anchor.js"></script>`
+Script seul, comme en v1 : `<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/standalone/links/anchor.js"></script>`
 
 ## Attributs
 

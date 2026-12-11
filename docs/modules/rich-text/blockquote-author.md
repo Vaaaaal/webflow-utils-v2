@@ -15,7 +15,7 @@ Transforme les `<blockquote>` d'un Rich Text Webflow contenant un **séparateur 
 Une seule balise pour tous les modules : ajouter `wu-blockquote-author` à la balise du loader (à côté des autres modules utilisés sur le site).
 
 ```html
-<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js" wu-blockquote-author></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js" wu-blockquote-author></script>
 ```
 
 À coller dans **Project Settings → Custom Code → Footer Code**.
@@ -23,7 +23,7 @@ Une seule balise pour tous les modules : ajouter `wu-blockquote-author` à la ba
 ### Script seul (comme en v1)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/standalone/rich-text/blockquote-author.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/standalone/rich-text/blockquote-author.js"></script>
 ```
 
 ### Via npm

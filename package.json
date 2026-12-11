@@ -1,6 +1,6 @@
 {
   "name": "@vaaal/webflow-utils",
-  "version": "2.0.0-alpha.0",
+  "version": "2.0.0-alpha.1",
   "description": "Scripts Webflow pilotés par custom attributes (wu-*) — un seul loader, chargement des modules à la demande.",
   "type": "module",
   "license": "MIT",
@@ -9,7 +9,13 @@
     "type": "git",
     "url": "git+https://github.com/Vaaaaal/webflow-utils-v2.git"
   },
-  "keywords": ["webflow", "attributes", "gsap", "cms", "no-code"],
+  "keywords": [
+    "webflow",
+    "attributes",
+    "gsap",
+    "cms",
+    "no-code"
+  ],
   "exports": {
     ".": "./src/index.js",
     "./cms/*": "./src/modules/cms/*.js",
@@ -21,12 +27,18 @@
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
-  "files": ["src", "dist", "snippets", "docs"],
+  "files": [
+    "src",
+    "dist",
+    "snippets",
+    "docs"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "node build.mjs",
     "dev": "node build.mjs --watch",
     "serve": "node scripts/serve.mjs",
+    "check:cdn": "node scripts/check-cdn.mjs",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {

@@ -15,7 +15,7 @@ Fusionne deux (ou plusieurs) Collection Lists Webflow en une seule liste, avec *
 Une seule balise pour tous les modules : ajouter `wu-combine` à la balise du loader (à côté des autres modules utilisés sur le site).
 
 ```html
-<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js" wu-combine></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js" wu-combine></script>
 ```
 
 À coller dans **Project Settings → Custom Code → Footer Code**.
@@ -23,7 +23,7 @@ Une seule balise pour tous les modules : ajouter `wu-combine` à la balise du lo
 ### Script seul (comme en v1)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/standalone/cms/combine.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/standalone/cms/combine.js"></script>
 ```
 
 ### Via npm
@@ -71,6 +71,8 @@ Tous les attributs du module sont préfixés par `wu-combine-` pour éviter les 
 
 > 💡 Format recommandé pour les dates : `YYYY-MM-DD` (ISO). Compatible avec `new Date()`.
 
+> ⚠️ Si le champ CMS lié est vide sur un item, Webflow rend `wu-combine-sort-value=""` : l'item est alors classé **en fin de liste** (et c'est lui qui saute en premier avec `wu-combine-limit`). Remplir le champ dans **toutes** les collections combinées.
+
 ---
 
 ## 🛠️ Mise en place dans Webflow
@@ -103,7 +105,11 @@ Sélectionner le **Collection Item** → Custom Attributes → **+** :
 
 Répéter dans la seconde collection.
 
-### 5. Publier et tester
+### 5. Trier et limiter chaque liste dans Webflow
+
+Le script ne voit que les items que Webflow a rendus. Pour obtenir « les N plus récents toutes collections confondues », chaque Collection List doit être **triée nativement par date décroissante** et **limitée à N items** dans ses réglages Webflow. Sinon, une liste peut rendre ses items les plus anciens et omettre les plus récents avant même que le script ne tourne.
+
+### 6. Publier et tester
 
 Le custom code ne s'exécute que sur le site **publié** (pas en Preview).
 
@@ -175,11 +181,14 @@ window.WU.combine.init();
 
 | Situation | Résultat |
 |---|---|
-| Une seule liste vide | Les items de l'autre liste s'affichent normalement |
+| Liste cible vide (Webflow ne rend que `.w-dyn-empty`) | Un conteneur `.w-dyn-items` est créé dans la cible (classes reprises de la source) et reçoit les items des sources ; l'empty state est masqué |
+| Liste source vide | Les items de la cible s'affichent normalement |
 | Les deux listes vides | La liste cible est masquée (`display: none`) |
 | `wu-combine-sort-type` absent | Pas de tri, concaténation simple (cible d'abord, puis source) |
 | `wu-combine-limit` absent | Tous les items sont conservés |
-| Item sans `wu-combine-sort-value` (avec tri activé) | Renvoyé en fin de liste |
+| Item sans `wu-combine-sort-value`, ou valeur vide (avec tri activé) | Renvoyé en fin de liste, en `asc` comme en `desc` |
+| Date ou nombre invalide (`wu-combine-sort-type="date"` / `"number"`) | Traité comme une valeur vide : fin de liste |
+| Valeurs de tri égales | L'ordre d'origine est conservé (cible, puis sources dans l'ordre du DOM) |
 
 ---
 
@@ -209,3 +218,4 @@ window.WU.combine.init();
 
 - **v1.0.0** — Version initiale : fusion, tri (date/number/string), limite, support multi-combos. Attributs préfixés `wu-combine-`.
 - **v1.1.0** — Expose `init()` sur `window.WU.combine` pour ré-init après injection dynamique.
+- **v2.0.0-alpha.1** — Corrections : en `desc`, les items sans valeur de tri passaient en tête (et restaient avec `limit`) ; ils sont désormais en fin de liste dans les deux sens. Comparateur cohérent pour les valeurs vides et les dates / nombres invalides. Si la liste cible est vide, les items des sources sont réinjectés dans un conteneur créé pour l'occasion au lieu d'être perdus. Les sources ne sont retirées qu'après réinjection.

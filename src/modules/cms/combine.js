@@ -28,38 +28,45 @@ function processCombo(target) {
   const limitRaw = target.getAttribute(ATTR_LIMIT);
   const limit = limitRaw ? parseInt(limitRaw, 10) : null;
 
-  // Conteneur d'items dans la cible (Webflow utilise .w-dyn-items)
-  const targetItemsWrap = target.querySelector('.w-dyn-items');
+  // Conteneur d'items dans la cible (Webflow utilise .w-dyn-items).
+  // Absent quand la collection cible est vide : Webflow ne rend alors que .w-dyn-empty.
+  let targetItemsWrap = target.querySelector('.w-dyn-items');
 
   // Récupérer toutes les sources qui partagent le même nom
-  const sources = document.querySelectorAll(`[${ATTR_SOURCE}="${name}"]`);
+  const sources = Array.from(document.querySelectorAll(`[${ATTR_SOURCE}="${name}"]`));
 
-  // Items de la cible (s'il y en a)
+  // Items de la cible (s'il y en a), puis ceux des sources
   let items = targetItemsWrap
     ? Array.from(targetItemsWrap.querySelectorAll(':scope > .w-dyn-item'))
     : [];
-
-  // Items des sources (puis on supprime les listes sources du DOM)
   sources.forEach(source => {
-    const sourceItems = source.querySelectorAll('.w-dyn-item');
-    items = items.concat(Array.from(sourceItems));
-    source.remove();
+    items = items.concat(Array.from(source.querySelectorAll('.w-dyn-item')));
   });
 
-  // Cas : tout est vide → on cache la cible
+  // Cas : tout est vide → on retire les sources et on cache la cible
   if (items.length === 0) {
+    sources.forEach(source => source.remove());
     target.style.display = 'none';
     return;
   }
 
-  // Tri
+  // Cible vide : on lui crée un conteneur d'items (classes reprises d'une source)
+  if (!targetItemsWrap) targetItemsWrap = createItemsWrap(target, sources);
+
+  // Tri : la direction est appliquée dans le comparateur, les valeurs vides
+  // ou invalides restent en fin de liste dans les deux sens. Le tri est stable :
+  // à valeurs égales, l'ordre cible → sources est conservé.
   if (sortType) {
-    items.sort((a, b) => compare(
-      a.getAttribute(ATTR_SORT_VALUE),
-      b.getAttribute(ATTR_SORT_VALUE),
-      sortType
-    ));
-    if (sortDir === 'desc') items.reverse();
+    const dir = sortDir === 'desc' ? -1 : 1;
+    items = items
+      .map(el => ({ el, key: sortKey(el.getAttribute(ATTR_SORT_VALUE), sortType) }))
+      .sort((a, b) => {
+        const ea = a.key === null;
+        const eb = b.key === null;
+        if (ea || eb) return ea === eb ? 0 : ea ? 1 : -1;
+        return dir * compare(a.key, b.key);
+      })
+      .map(entry => entry.el);
   }
 
   // Limite (suppression du DOM des items en trop)
@@ -69,31 +76,56 @@ function processCombo(target) {
   }
 
   // Vider le conteneur cible et réinjecter dans l'ordre
-  if (targetItemsWrap) {
-    const frag = document.createDocumentFragment();
-    items.forEach(item => frag.appendChild(item));
-    targetItemsWrap.innerHTML = '';
-    targetItemsWrap.appendChild(frag);
-  }
+  const frag = document.createDocumentFragment();
+  items.forEach(item => frag.appendChild(item));
+  targetItemsWrap.innerHTML = '';
+  targetItemsWrap.appendChild(frag);
+
+  // Les sources ne sont retirées qu'une fois leurs items réinjectés
+  sources.forEach(source => source.remove());
 
   // Masquer le "empty state" de Webflow si présent
   const empty = target.querySelector('.w-dyn-empty');
   if (empty) empty.style.display = 'none';
 }
 
-function compare(a, b, type) {
-  // Valeurs nulles ou vides à la fin
-  if (a == null || a === '') return 1;
-  if (b == null || b === '') return -1;
+function createItemsWrap(target, sources) {
+  let model = null;
+  for (const source of sources) {
+    model = source.querySelector('.w-dyn-items');
+    if (model) break;
+  }
+
+  const wrap = document.createElement('div');
+  wrap.setAttribute('role', 'list');
+  wrap.className = model ? model.className : 'w-dyn-items';
+
+  const empty = target.querySelector('.w-dyn-empty');
+  if (empty) empty.parentNode.insertBefore(wrap, empty);
+  else target.appendChild(wrap);
+  return wrap;
+}
+
+// Valeur de tri normalisée, ou null si vide / invalide (classée en fin de liste)
+function sortKey(raw, type) {
+  if (raw == null) return null;
+  const value = raw.trim();
+  if (value === '') return null;
 
   if (type === 'date') {
-    return new Date(a) - new Date(b);
+    const time = Date.parse(value);
+    return Number.isNaN(time) ? null : time;
   }
   if (type === 'number') {
-    return parseFloat(a) - parseFloat(b);
+    const num = parseFloat(value);
+    return Number.isNaN(num) ? null : num;
   }
-  // string (par défaut)
-  return String(a).localeCompare(String(b), undefined, { sensitivity: 'base' });
+  return value; // string (par défaut)
+}
+
+function compare(a, b) {
+  if (typeof a === 'number') return a - b;
+  return a.localeCompare(b, undefined, { sensitivity: 'base' });
 }
 
 export default {

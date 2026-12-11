@@ -15,7 +15,7 @@ Transforme des liens ou boutons en **raccourcis vers une IA** (ChatGPT, Claude, 
 Une seule balise pour tous les modules : ajouter `wu-ask-ai` à la balise du loader (à côté des autres modules utilisés sur le site).
 
 ```html
-<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js" wu-ask-ai></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js" wu-ask-ai></script>
 ```
 
 À coller dans **Project Settings → Custom Code → Footer Code**.
@@ -23,7 +23,7 @@ Une seule balise pour tous les modules : ajouter `wu-ask-ai` à la balise du loa
 ### Script seul (comme en v1)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/standalone/ai/ask-ai.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/standalone/ai/ask-ai.js"></script>
 ```
 
 ### Via npm

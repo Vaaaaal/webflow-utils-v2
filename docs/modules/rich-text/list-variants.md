@@ -15,7 +15,7 @@ Transforme les listes (`<ul>`/`<ol>`) d'un Rich Text Webflow en **variantes styl
 Une seule balise pour tous les modules : ajouter `wu-list-variants` à la balise du loader (à côté des autres modules utilisés sur le site).
 
 ```html
-<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/wu.js" wu-list-variants></script>
+<script async type="module" src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/wu.js" wu-list-variants></script>
 ```
 
 À coller dans **Project Settings → Custom Code → Footer Code**.
@@ -23,7 +23,7 @@ Une seule balise pour tous les modules : ajouter `wu-list-variants` à la balise
 ### Script seul (comme en v1)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@2/dist/standalone/rich-text/list-variants.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vaaal/webflow-utils@next/dist/standalone/rich-text/list-variants.js"></script>
 ```
 
 ### Via npm
