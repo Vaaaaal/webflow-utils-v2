@@ -1,6 +1,6 @@
 # cms/feed
 
-> **Statut : spécification — non implémenté.** Ce document décrit le module à construire ; il sert de référence pour le code et les tests.
+> **Statut : v2.0.0-alpha — en test.** Page de test locale : `npm run serve` puis `/test/feed.html`.
 
 Construit un **flux de contenus** à partir d'une ou plusieurs Collection Lists Webflow : chargement de **toutes** leurs pages, fusion, **tri**, **recherche**, puis affichage en **pagination numérotée**, **« load more »**, **défilement infini** ou en une fois. Tout est piloté par des **custom attributes** posés dans le Designer.
 
@@ -106,8 +106,8 @@ Autres éléments (valeur = nom du flux) :
 | `wu-feed-total` | texte | Nombre total d'items du flux (sans recherche) |
 | `wu-feed-shown` | texte | Nombre d'items affichés (utile en `more` / `infinite` : « 12 sur 38 ») |
 | `wu-feed-query` | texte | Terme recherché (ex. « Résultats pour « daf » ») |
-| `wu-feed-empty` | bloc | Affiché seulement quand la recherche ne donne aucun résultat |
-| `wu-feed-loader` | bloc | Affiché seulement pendant le chargement initial |
+| `wu-feed-empty` | bloc | Affiché seulement quand il n'y a aucun résultat (classe `is-active`) |
+| `wu-feed-loader` | bloc | Affiché seulement pendant le chargement initial (classe `is-active`) |
 
 ### Pagination (`wu-feed-mode="pagination"`)
 
@@ -183,7 +183,7 @@ En mode `pagination`, la page courante est écrite dans l'URL : `?{nom}_page=3`.
 |---|---|
 | Liste cible vide (seulement `.w-dyn-empty`) | Un conteneur d'items est créé (classes reprises d'une source) ; l'empty state Webflow est masqué |
 | Toutes les listes vides | Le flux est masqué ; `wu-feed-empty` est affiché |
-| Recherche sans résultat | Conteneur vide, `wu-feed-empty` affiché, pagination masquée |
+| Recherche sans résultat | Conteneur vide, `wu-feed-empty` affiché ; pagination native masquée, contrôles perso désactivés et sans numéros |
 | Une seule page de résultats | Pagination masquée (contrôles natifs) ou `prev` et `next` en `is-disabled` (contrôles perso) |
 | Page ou recherche hors bornes dans l'URL | Page ramenée à la première / dernière |
 | Valeurs de tri égales | Ordre d'origine conservé (cible, puis sources dans l'ordre du DOM, page après page) |
@@ -220,13 +220,15 @@ Les coller dans un **Embed** placé en haut de la page (ou dans un composant glo
 <style>
   html:not(.wf-design-mode) [wu-feed-source] { display: none; }
   html:not(.wf-design-mode) [wu-feed][wu-feed-state="loading"] { opacity: 0; }
-  html:not(.wf-design-mode) [wu-feed-empty],
-  html:not(.wf-design-mode) [wu-feed-loader] { display: none; }
+  html:not(.wf-design-mode) [wu-feed-empty]:not(.is-active),
+  html:not(.wf-design-mode) [wu-feed-loader]:not(.is-active) { display: none; }
   html:not(.wf-design-mode) [wu-feed-search-clear]:not(.is-active) { display: none; }
 </style>
 ```
 
 > ⚠️ `wf-design-mode` est une classe interne de Webflow, utilisée par la communauté mais non documentée officiellement. Si un jour les éléments disparaissent du canvas, la solution de repli est de coller ces mêmes règles **sans le préfixe** dans **Project Settings → Custom Code → Head**, qui n'est pas appliqué dans le Designer.
+
+Le script affiche ces éléments en leur ajoutant la classe `is-active` (état vide, loader, bouton d'effacement) ou un état (`wu-feed-state`). Sans ce CSS, il les masque lui-même en inline une fois chargé, mais ils sont visibles le temps que le script démarre.
 
 > Les classes d'état posées par le script (`is-active`, `is-disabled`, `is-ellipsis`) se stylent en combo class dans le Designer, comme d'habitude.
 
@@ -322,3 +324,9 @@ L'événement part de la liste cible et remonte le DOM (`bubbles`). Les modules 
 4. Onglet **Network**, filtre `_page=` : les pages sont-elles chargées ? Le page count est-il activé sur chaque liste ?
 5. Recherche sans effet : les noms de `wu-feed-search-fields` correspondent-ils aux `wu-feed-field` des cartes ?
 6. Le site est-il publié ? Le custom code ne tourne pas en Preview.
+
+---
+
+## 📄 Changelog
+
+- **v2.0.0-alpha.2** — Version initiale : chargement des pages Webflow (requêtes groupées), fusion, tri par champ, recherche (déclenchement, debounce, longueur minimale, champs, tolérance aux fautes), modes pagination / more / infinite / all, contrôles, état vide, URL, API et événement `wu-feed:render`.
