@@ -196,7 +196,7 @@ export default function render(url) {
       if (startPage !== 1) { done(); return; }
 
       var buttons = Array.from(document.querySelectorAll('.row .btn[aria-label^="Page"], .row .btn.is-ellipsis')).map(function (b) { return b.textContent; });
-      report('plusieurs pages → bloc pagination visible', getComputedStyle($('#pagin')).visibility === 'visible' && !$('#pagin').hasAttribute('aria-hidden'));
+      report('plusieurs pages → bloc pagination visible', getComputedStyle($('#pagin')).display !== 'none');
       report('numéros page 1/7 → 1 2 … 7 (obtenu ' + buttons.join(' ') + ')', buttons.join(' ') === '1 2 … 7');
       $('[wu-feed-next="res"]').click(); await wait();
       got = names('res');
@@ -205,8 +205,11 @@ export default function render(url) {
       report('URL res_page=2', new URL(location.href).searchParams.get('res_page') === '2');
       $('#res').style.display = 'contents';
       window.scrollTo(0, window.scrollY + $('#res').parentElement.getBoundingClientRect().bottom); await wait(50);
-      $('[wu-feed-prev="res"]').click();
-      for (var y = -1, k = 0; k < 40 && y !== window.scrollY; k++) { y = window.scrollY; await wait(100); }
+      // défilement doux forcé en immédiat : une fenêtre en arrière-plan ne joue pas les animations
+      var nativeScrollTo = window.scrollTo;
+      window.scrollTo = function (o) { return nativeScrollTo.call(window, typeof o === 'object' ? Object.assign({}, o, { behavior: 'auto' }) : o); };
+      $('[wu-feed-prev="res"]').click(); await wait(100);
+      window.scrollTo = nativeScrollTo;
       var top = $('#anchor').getBoundingClientRect().top;
       report('remonte à l’ancre wu-feed-scroll-anchor, sous le header fixe (top ' + Math.round(top) + ')', top >= 55 && top <= 65);
       $('#res').style.display = '';
@@ -227,13 +230,13 @@ export default function render(url) {
       report('texte des <script> ignoré', $('[wu-feed-results="res"]').textContent === '0');
 
       await type('zzqqww');
-      report('aucun résultat → bloc pagination en visibility hidden', getComputedStyle($('#pagin')).visibility === 'hidden' && $('#pagin').getAttribute('aria-hidden') === 'true');
+      report('aucun résultat → bloc pagination masqué (display none)', getComputedStyle($('#pagin')).display === 'none');
       report('aucun résultat → empty actif, liste vide, CTA masqué', $('#empty').classList.contains('is-active') && getComputedStyle($('#empty')).display !== 'none' && names('res').length === 0 && CTA.getAttribute('wu-insert-state') === 'hidden');
       report('wu-feed-query = zzqqww', $('[wu-feed-query="res"]').textContent === 'zzqqww');
 
       await type('cas client');
       got = seq('res');
-      report('1 page de résultats → bloc pagination masqué', getComputedStyle($('#pagin')).visibility === 'hidden');
+      report('1 page de résultats → bloc pagination masqué', getComputedStyle($('#pagin')).display === 'none');
       report('"cas client" → 4 résultats, CTA après le 3e (obtenu ' + got.join(',') + ')', names('res').length === 4 && got[3] === '[CTA]');
       await type('mission daf');
       got = seq('res');
