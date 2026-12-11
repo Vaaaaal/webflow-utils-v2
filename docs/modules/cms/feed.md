@@ -51,7 +51,7 @@ Construit un **flux de contenus** à partir d'une ou plusieurs Collection Lists 
 | `wu-feed-page-boundary` | nombre de numéros toujours affichés au début et à la fin | `1` |
 | `wu-feed-infinite-offset` | distance en px avant la fin de la liste à laquelle le lot suivant s'affiche | `400` |
 | `wu-feed-url` | `false` : ne pas écrire la page ni la recherche dans l'URL | URL active |
-| `wu-feed-scroll` | `false` : ne pas remonter en haut du flux au changement de page | remonte si le haut est sorti de l'écran |
+| `wu-feed-scroll` | `false` : ne pas remonter en haut du flux au changement de page | remonte si le haut est sorti de l'écran (sous le header fixe éventuel, détecté automatiquement) |
 
 Posé par le script : `wu-feed-state` = `loading` pendant le chargement, puis `ready`.
 

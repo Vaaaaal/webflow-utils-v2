@@ -473,10 +473,7 @@ function render(ctrl, { scroll = true, append = false } = {}) {
 
   updateUi(ctrl, visible.length);
 
-  if (scroll && ctrl.scroll && ctrl.mode === 'pagination' && ctrl.list.getBoundingClientRect().top < 0) {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    ctrl.list.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  }
+  if (scroll && ctrl.scroll && ctrl.mode === 'pagination') scrollToTop(ctrl);
 
   ctrl.list.dispatchEvent(
     new CustomEvent('wu-feed:render', {
@@ -601,6 +598,36 @@ function renderButtons(ctrl, b, pages) {
     return el;
   });
   b.marker.after(...b.clones);
+}
+
+// Remonte en haut du flux si son haut est sorti de l'écran (ou caché sous
+// un header fixe). Une liste en display: contents n'a pas de boîte : on
+// prend alors le premier ancêtre qui en a une.
+function scrollToTop(ctrl) {
+  let box = ctrl.list;
+  while (box && box !== document.body && !box.getClientRects().length) box = box.parentElement;
+  if (!box) return;
+  const offset = topOverlay();
+  const top = box.getBoundingClientRect().top;
+  if (top >= offset) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: window.scrollY + top - offset, behavior: reduce ? 'auto' : 'smooth' });
+}
+
+// Hauteur occupée en haut de l'écran par un élément fixe ou sticky (header)
+function topOverlay() {
+  let bottom = 0;
+  document.elementsFromPoint(window.innerWidth / 2, 1).forEach(el => {
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      const pos = getComputedStyle(n).position;
+      if (pos === 'fixed' || pos === 'sticky') {
+        const r = n.getBoundingClientRect();
+        if (r.top <= 1 && r.height < window.innerHeight / 2) bottom = Math.max(bottom, r.bottom);
+        break;
+      }
+    }
+  });
+  return bottom;
 }
 
 // Pages affichées : bords + voisines de la page courante ; une ellipse ne

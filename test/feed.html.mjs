@@ -103,7 +103,8 @@ export default function render(url) {
   </style>
 </head>
 <body>
-  <h1>cms/feed + cms/insert</h1>
+  <header id="hdr" style="position:fixed;top:0;left:0;right:0;height:60px;background:#fffd;z-index:9">header</header>
+  <h1 style="margin-top:80px">cms/feed + cms/insert</h1>
   <ol id="results"></ol>
 
   <section>
@@ -201,6 +202,14 @@ export default function render(url) {
       report('suivant → page 2 (obtenu ' + got.join(',') + ')', eq(got, X.order.slice(6, 12)));
       report('CTA toujours après le 3e item en page 2', seq('res')[3] === '[CTA]');
       report('URL res_page=2', new URL(location.href).searchParams.get('res_page') === '2');
+      $('#res').style.display = 'contents';
+      window.scrollTo(0, window.scrollY + $('#res').parentElement.getBoundingClientRect().bottom); await wait(50);
+      $('[wu-feed-prev="res"]').click();
+      for (var y = -1, k = 0; k < 40 && y !== window.scrollY; k++) { y = window.scrollY; await wait(100); }
+      var top = $('#res').parentElement.getBoundingClientRect().top;
+      report('remonte en haut du flux, sous le header fixe, même en display: contents (top ' + Math.round(top) + ')', top >= 55 && top <= 120);
+      $('#res').style.display = '';
+      $('[wu-feed-next="res"]').click(); await wait();
 
       await type('tresorerie');
       got = names('res');
