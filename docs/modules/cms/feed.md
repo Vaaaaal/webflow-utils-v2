@@ -121,7 +121,7 @@ Autres éléments (valeur = nom du flux) :
 | `wu-feed-page-number` | texte dans le modèle | Optionnel : reçoit le numéro (sinon tout le texte du bouton) |
 | `wu-feed-current` | texte | Numéro de la page courante |
 | `wu-feed-pages` | texte | Nombre de pages |
-| `wu-feed-pagination` | bloc parent des contrôles | Passé en `visibility: hidden` (la place reste réservée) quand il n'y a qu'une page ou aucun résultat |
+| `wu-feed-pagination` | bloc parent des contrôles | Masqué (`display: none`, il ne prend plus de place) quand il n'y a qu'une page ou aucun résultat |
 
 Numéros affichés, avec `siblings` = 1 et `boundary` = 1 sur 8 pages :
 

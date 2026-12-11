@@ -529,14 +529,10 @@ function updateUi(ctrl, shownCount) {
     if (c.nav) showEl(c.nav, pages > 1);
   }
 
-  // Bloc des contrôles : masqué (sans décaler la mise en page) s'il n'y a
-  // qu'une page ou aucun résultat
+  // Bloc des contrôles : retiré de la mise en page s'il n'y a qu'une page ou
+  // aucun résultat
   const single = ctrl.mode !== 'pagination' || pageCount(ctrl) <= 1;
-  all(ATTR.pagination, name).forEach(el => {
-    el.style.visibility = single ? 'hidden' : '';
-    if (single) el.setAttribute('aria-hidden', 'true');
-    else el.removeAttribute('aria-hidden');
-  });
+  all(ATTR.pagination, name).forEach(el => showEl(el, !single));
 }
 
 /* ------------------------------------------------------------------------ */
