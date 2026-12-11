@@ -52,6 +52,7 @@ Construit un **flux de contenus** à partir d'une ou plusieurs Collection Lists 
 | `wu-feed-infinite-offset` | distance en px avant la fin de la liste à laquelle le lot suivant s'affiche | `400` |
 | `wu-feed-url` | `false` : ne pas écrire la page ni la recherche dans l'URL | URL active |
 | `wu-feed-scroll` | `false` : ne pas remonter en haut du flux au changement de page | remonte si le haut est sorti de l'écran (sous le header fixe éventuel, détecté automatiquement) |
+| `wu-feed-scroll-offset` | marge en px au-dessus du point de remontée (remplace la détection du header) | hauteur du header fixe / sticky détecté |
 
 Posé par le script : `wu-feed-state` = `loading` pendant le chargement, puis `ready`.
 
@@ -108,6 +109,7 @@ Autres éléments (valeur = nom du flux) :
 | `wu-feed-query` | texte | Terme recherché (ex. « Résultats pour « daf » ») |
 | `wu-feed-empty` | bloc | Affiché seulement quand il n'y a aucun résultat (classe `is-active`) |
 | `wu-feed-loader` | bloc | Affiché seulement pendant le chargement initial (classe `is-active`) |
+| `wu-feed-scroll-anchor` | élément | Point où remonte la page au changement de page (ex. la barre de recherche). Par défaut : le haut de la liste |
 
 ### Pagination (`wu-feed-mode="pagination"`)
 
@@ -119,6 +121,7 @@ Autres éléments (valeur = nom du flux) :
 | `wu-feed-page-number` | texte dans le modèle | Optionnel : reçoit le numéro (sinon tout le texte du bouton) |
 | `wu-feed-current` | texte | Numéro de la page courante |
 | `wu-feed-pages` | texte | Nombre de pages |
+| `wu-feed-pagination` | bloc parent des contrôles | Passé en `visibility: hidden` (la place reste réservée) quand il n'y a qu'une page ou aucun résultat |
 
 Numéros affichés, avec `siblings` = 1 et `boundary` = 1 sur 8 pages :
 

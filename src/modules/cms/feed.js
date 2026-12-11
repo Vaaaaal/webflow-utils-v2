@@ -27,6 +27,8 @@ const ATTR = {
   infiniteOffset: `${P}-infinite-offset`,
   url: `${P}-url`,
   scroll: `${P}-scroll`,
+  scrollAnchor: `${P}-scroll-anchor`,
+  scrollOffset: `${P}-scroll-offset`,
   state: `${P}-state`,
   field: `${P}-field`,
   fieldValue: `${P}-field-value`,
@@ -50,6 +52,7 @@ const ATTR = {
   pageNumber: `${P}-page-number`,
   current: `${P}-current`,
   pages: `${P}-pages`,
+  pagination: `${P}-pagination`,
   more: `${P}-more`
 };
 const CLASS_ACTIVE = 'is-active';
@@ -525,6 +528,15 @@ function updateUi(ctrl, shownCount) {
     c.buttons.forEach(b => renderButtons(ctrl, b, pages));
     if (c.nav) showEl(c.nav, pages > 1);
   }
+
+  // Bloc des contrôles : masqué (sans décaler la mise en page) s'il n'y a
+  // qu'une page ou aucun résultat
+  const single = ctrl.mode !== 'pagination' || pageCount(ctrl) <= 1;
+  all(ATTR.pagination, name).forEach(el => {
+    el.style.visibility = single ? 'hidden' : '';
+    if (single) el.setAttribute('aria-hidden', 'true');
+    else el.removeAttribute('aria-hidden');
+  });
 }
 
 /* ------------------------------------------------------------------------ */
@@ -600,14 +612,15 @@ function renderButtons(ctrl, b, pages) {
   b.marker.after(...b.clones);
 }
 
-// Remonte en haut du flux si son haut est sorti de l'écran (ou caché sous
-// un header fixe). Une liste en display: contents n'a pas de boîte : on
-// prend alors le premier ancêtre qui en a une.
+// Remonte en haut du flux (ou de l'ancre wu-feed-scroll-anchor) si son haut
+// est sorti de l'écran ou caché sous un header fixe. Un élément en
+// display: contents n'a pas de boîte : on prend le premier ancêtre qui en a.
 function scrollToTop(ctrl) {
-  let box = ctrl.list;
+  let box = all(ATTR.scrollAnchor, ctrl.name)[0] || ctrl.list;
   while (box && box !== document.body && !box.getClientRects().length) box = box.parentElement;
   if (!box) return;
-  const offset = topOverlay();
+  const fixed = parseFloat(ctrl.list.getAttribute(ATTR.scrollOffset));
+  const offset = Number.isFinite(fixed) ? fixed : topOverlay();
   const top = box.getBoundingClientRect().top;
   if (top >= offset) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -109,7 +109,7 @@ export default function render(url) {
 
   <section>
     <h2>1. res : blog (23, 10/page, page count) + livres (12, 5/page, sans page count) + cas (4) — tri date desc, 6/page, recherche, CTA après 3</h2>
-    <div class="w-form">
+    <div class="w-form" id="anchor" wu-feed-scroll-anchor="res">
       <form id="search-form" class="row">
         <input id="q" type="text" placeholder="Rechercher…"
                wu-feed-search="res" wu-feed-search-debounce="80" wu-feed-search-fields="titre,extrait,categorie" wu-feed-search-fuzzy="auto">
@@ -122,7 +122,7 @@ export default function render(url) {
     ${list(url, { id: 'liv', attrs: 'wu-feed-source="res" wu-feed-label="Livres blancs"', items: LIVRES, perPage: 5, param: 'l1v_page', showCount: false })}
     ${list(url, { id: 'cas', attrs: 'wu-feed-source="res" wu-feed-label="Cas clients"', items: CAS })}
     <div id="empty" wu-feed-empty="res">Aucun résultat pour « <span wu-feed-query="res"></span> »</div>
-    <div class="row">
+    <div class="row" id="pagin" wu-feed-pagination="res">
       <a href="#" class="btn" wu-feed-prev="res">←</a>
       <a href="#" class="btn" wu-feed-page-button="res">1</a>
       <a href="#" class="btn" wu-feed-next="res">→</a>
@@ -196,6 +196,7 @@ export default function render(url) {
       if (startPage !== 1) { done(); return; }
 
       var buttons = Array.from(document.querySelectorAll('.row .btn[aria-label^="Page"], .row .btn.is-ellipsis')).map(function (b) { return b.textContent; });
+      report('plusieurs pages → bloc pagination visible', getComputedStyle($('#pagin')).visibility === 'visible' && !$('#pagin').hasAttribute('aria-hidden'));
       report('numéros page 1/7 → 1 2 … 7 (obtenu ' + buttons.join(' ') + ')', buttons.join(' ') === '1 2 … 7');
       $('[wu-feed-next="res"]').click(); await wait();
       got = names('res');
@@ -206,8 +207,8 @@ export default function render(url) {
       window.scrollTo(0, window.scrollY + $('#res').parentElement.getBoundingClientRect().bottom); await wait(50);
       $('[wu-feed-prev="res"]').click();
       for (var y = -1, k = 0; k < 40 && y !== window.scrollY; k++) { y = window.scrollY; await wait(100); }
-      var top = $('#res').parentElement.getBoundingClientRect().top;
-      report('remonte en haut du flux, sous le header fixe, même en display: contents (top ' + Math.round(top) + ')', top >= 55 && top <= 120);
+      var top = $('#anchor').getBoundingClientRect().top;
+      report('remonte à l’ancre wu-feed-scroll-anchor, sous le header fixe (top ' + Math.round(top) + ')', top >= 55 && top <= 65);
       $('#res').style.display = '';
       $('[wu-feed-next="res"]').click(); await wait();
 
@@ -226,11 +227,13 @@ export default function render(url) {
       report('texte des <script> ignoré', $('[wu-feed-results="res"]').textContent === '0');
 
       await type('zzqqww');
+      report('aucun résultat → bloc pagination en visibility hidden', getComputedStyle($('#pagin')).visibility === 'hidden' && $('#pagin').getAttribute('aria-hidden') === 'true');
       report('aucun résultat → empty actif, liste vide, CTA masqué', $('#empty').classList.contains('is-active') && getComputedStyle($('#empty')).display !== 'none' && names('res').length === 0 && CTA.getAttribute('wu-insert-state') === 'hidden');
       report('wu-feed-query = zzqqww', $('[wu-feed-query="res"]').textContent === 'zzqqww');
 
       await type('cas client');
       got = seq('res');
+      report('1 page de résultats → bloc pagination masqué', getComputedStyle($('#pagin')).visibility === 'hidden');
       report('"cas client" → 4 résultats, CTA après le 3e (obtenu ' + got.join(',') + ')', names('res').length === 4 && got[3] === '[CTA]');
       await type('mission daf');
       got = seq('res');
